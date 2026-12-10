@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiabao Wang</title>
+  <meta name="description" content="Jiabao Wang is a PhD student at The University of Hong Kong working on brain-inspired robotics and autonomous driving.">
+  <meta name="author" content="Jiabao Wang">
+  <meta name="theme-color" content="#fbf7ee">
+
+  <!-- 分享到微信 / X / Telegram 等时的预览。换域名的话记得同步改这里的绝对地址。 -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Jiabao Wang">
+  <meta property="og:title" content="Jiabao Wang">
+  <meta property="og:description" content="PhD student at The University of Hong Kong · brain-inspired robotics and autonomous driving.">
+  <meta property="og:url" content="https://yabuke.github.io/">
+  <meta property="og:image" content="https://yabuke.github.io/assets/img/avatar.jpg">
+  <meta property="og:image:alt" content="Portrait of Jiabao Wang">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- 在渲染前确定主题，避免深色模式下闪白。 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jw-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <script defer src="assets/js/main.js"></script>
+  <noscript>
+    <style>
+      .theme-toggle {
+        display: none;
+      }
+    </style>
+  </noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jiabao Wang",
+    "url": "https://yabuke.github.io/",
+    "image": "https://yabuke.github.io/assets/img/avatar.jpg",
+    "jobTitle": "PhD Student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "The University of Hong Kong", "department": "Electrical and Computer Engineering" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "University of Chinese Academy of Sciences" },
+      { "@type": "CollegeOrUniversity", "name": "Jiangsu University" }
+    ],
+    "sameAs": ["https://github.com/yabuke"],
+    "email": "mailto:u30149305@connect.hku.hk",
+    "knowsAbout": ["Brain-inspired robotics", "Autonomous driving", "Large language models", "Knowledge graphs"]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas class="bg" id="bg" aria-hidden="true"></canvas>
+
+  <!--
+    图标来自 Lucide（https://lucide.dev），ISC License：
+
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+    All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+    Permission to use, copy, modify, and/or distribute this software for any purpose with or without
+    fee is hereby granted, provided that the above copyright notice and this permission notice appear
+    in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+    SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+    AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+    NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE
+    OF THIS SOFTWARE.
+  -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect width="20" height="16" x="2" y="4" rx="2"/>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+      <path d="M9 18c-4.51 2-5-2-7-2"/>
+    </symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+      <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+      <path d="M10 9H8"/>
+      <path d="M16 13H8"/>
+      <path d="M16 17H8"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2"/>
+      <path d="M12 20v2"/>
+      <path d="m4.93 4.93 1.41 1.41"/>
+      <path d="m17.66 17.66 1.41 1.41"/>
+      <path d="M2 12h2"/>
+      <path d="M20 12h2"/>
+      <path d="m6.34 17.66-1.41 1.41"/>
+      <path d="m19.07 4.93-1.41 1.41"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+    </symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24">
+      <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+      <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+      <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
+      <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/>
+      <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/>
+      <path d="M3.477 10.896a4 4 0 0 1 .585-.396"/>
+      <path d="M19.938 10.5a4 4 0 0 1 .585.396"/>
+      <path d="M6 18a4 4 0 0 1-1.967-.516"/>
+      <path d="M19.967 17.484A4 4 0 0 1 18 18"/>
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24">
+      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+      <circle cx="7" cy="17" r="2"/>
+      <path d="M9 17h6"/>
+      <circle cx="17" cy="17" r="2"/>
+    </symbol>
+    <symbol id="i-network" viewBox="0 0 24 24">
+      <rect x="16" y="16" width="6" height="6" rx="1"/>
+      <rect x="2" y="16" width="6" height="6" rx="1"/>
+      <rect x="9" y="2" width="6" height="6" rx="1"/>
+      <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
+      <path d="M12 12V8"/>
+    </symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24">
+      <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/>
+      <path d="M4 6h.01"/>
+      <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/>
+      <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/>
+      <path d="M12 18h.01"/>
+      <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/>
+      <circle cx="12" cy="12" r="2"/>
+      <path d="m13.41 10.59 5.66-5.66"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+      <path d="M4 22h16"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </symbol>
+    <symbol id="i-award" viewBox="0 0 24 24">
+      <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/>
+      <circle cx="12" cy="8" r="6"/>
+    </symbol>
+  </svg>
+
+  <!-- 手机端：滑过开头后才出现的吸顶导航。 -->
+  <header class="topbar" id="topbar">
+    <a class="topbar__name" href="#top">Jiabao Wang</a>
+    <nav class="topbar__nav" id="topbar-nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#awards">Awards</a>
+      <a href="#misc">Misc</a>
+    </nav>
+  </header>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+  </button>
+
+  <div class="layout" id="top">
+
+    <aside class="sidebar">
+      <figure class="portrait">
+        <img src="assets/img/avatar.jpg" width="640" height="854" alt="Portrait of Jiabao Wang">
+      </figure>
+
+      <nav class="toc" aria-label="On this page">
+        <p class="side-title" aria-hidden="true">On this page</p>
+        <ol>
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research Interests</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#experience">Education &amp; Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#misc">Miscellaneous</a></li>
+        </ol>
+      </nav>
+
+      <div class="contact">
+        <p class="side-title">Contact</p>
+        <ul>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <a href="mailto:u30149305@connect.hku.hk">u30149305@connect.hku.hk</a>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+            <span>Hong Kong SAR, China</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main">
+
+      <header class="hero" id="hero">
+        <h1 class="hero__name">Jiabao Wang<span class="hero__dot" aria-hidden="true">.</span></h1>
+        <p class="hero__role">PhD Student, <a href="https://www.hku.hk/" rel="noopener">The University of Hong Kong</a></p>
+        <p class="hero__topics">Brain-Inspired Robotics<span aria-hidden="true"> &middot; </span>Autonomous Driving</p>
+        <ul class="hero__links">
+          <li>
+            <a class="pill pill--primary" href="mailto:u30149305@connect.hku.hk">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email
+            </a>
+          </li>
+          <li>
+            <a class="pill" href="https://github.com/yabuke" rel="me noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub
+            </a>
+          </li>
+          <!--
+            要挂 CV 的话：先放一份「公开版」到 assets/Jiabao-Wang-CV.pdf（删掉手机号、生日、住址），
+            再取消下面这行的注释。
+          <li>
+            <a class="pill" href="assets/Jiabao-Wang-CV.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>CV
+            </a>
+          </li>
+          -->
+        </ul>
+      </header>
+
+      <!-- 01 About -->
+      <section class="section" id="about" aria-labelledby="about-h">
+        <div class="section__head">
+          <span class="section__num" aria-hidden="true">01</span>
+          <h2 id="about-h">About</h2>
+        </div>
+        <div class="bio">
+          <p>I&rsquo;m a PhD student in the <a href="https://ece.hku.hk/" rel="noopener">Department of Electrical and Computer Engineering</a> at <a href="https://www.hku.hk/" rel="noopener">The University of Hong Kong</a>, advised by <a href="https://hongyangdu.github.io/" rel="noopener">Prof.&nbsp;Hongyang Du</a>, and a member of the <a href="https://hongyangdu.github.io/nice/" rel="noopener">Network Intelligence and Computing Ecosystem (NICE) Lab</a>. I work on <strong>brain-inspired robotics</strong> and <strong>autonomous driving</strong>, and I&rsquo;m interested in how the principles that let biological brains perceive, predict and act so efficiently can be carried into learning-based robots and vehicles.</p>
+          <p>Before HKU, I was a master&rsquo;s student at the <a href="https://english.ucas.ac.cn/" rel="noopener">University of Chinese Academy of Sciences</a>, doing research at the <a href="https://www.iscas.ac.cn/" rel="noopener">Institute of Software, Chinese Academy of Sciences</a> and advised by Yunzhi Xue and Yukuan Yang. My work there centred on LLM-based decision-making for autonomous driving &mdash; grounding large language models with driving knowledge graphs and rules, and making their reasoning fast enough to run on board &mdash; as well as on the evaluation of intelligent unmanned systems. I did my undergraduate degree at <a href="https://www.ujs.edu.cn/" rel="noopener">Jiangsu University</a>, ranking 1st of 179.</p>
+        </div>
+      </section>
+
+      <!-- 02 Research -->
+      <section class="section" id="research" aria-labelledby="research-h">
+        <div class="section__head">
+          <span class="section__num" aria-hidden="true">02</span>
+          <h2 id="research-h">Research Interests</h2>
+        </div>
+        <div class="grid-cards">
+          <article class="card">
+            <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg></div>
+            <h3>Brain-Inspired Robotics</h3>
+            <p>Embodied agents that take design cues from biological brains &mdash; perception, prediction, memory and control that stay efficient on real robots.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg></div>
+            <h3>Autonomous Driving</h3>
+            <p>Decision-making with large language and vision-language models: driving VQA, on-board reasoning, and vision-language-action models.</p>
+            <p class="card__related">Related: <a href="#pub-hybrid-driving">Hybrid-Driving</a>, <a href="#pub-hybrid-driving-mini">Hybrid-Driving-Mini</a>, <a href="#pub-cas2llm">CAS2LLM</a></p>
+          </article>
+          <article class="card">
+            <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg></div>
+            <h3>Grounded &amp; Efficient LLM Reasoning</h3>
+            <p>Curbing hallucination with knowledge graphs and driving rules, and cutting latency with one-token parallel reasoning and parameter-efficient fine-tuning.</p>
+            <p class="card__related">Related: <a href="#pub-hybrid-driving">Hybrid-Driving</a>, <a href="#pub-hybrid-driving-mini">Hybrid-Driving-Mini</a></p>
+          </article>
+          <article class="card">
+            <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg></div>
+            <h3>Intelligent Unmanned Systems Evaluation</h3>
+            <p>Capability and emergence evaluation for UAV swarms and unmanned vehicles, using causal effect estimation and GNN-based assessment.</p>
+            <p class="card__related">Related: <a href="#pub-tb-dml4hs">TB-DML4HS</a></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 News -->
+      <section class="section" id="news" aria-labelledby="news-h">
+        <div class="section__head">
+          <span class="section__num" aria-hidden="true">03</span>
+          <h2 id="news-h">News</h2>
+        </div>
+        <ul class="news">
+          <!-- News 条目目前只标年份；有具体月份时可写成 <time datetime="2026-09">Sep 2026</time>。 -->
+          <li><time datetime="2026">2026</time><p>Started my PhD at The University of Hong Kong.</p></li>
+          <li><time datetime="2025">2025</time><p><a href="#pub-hybrid-driving">Hybrid-Driving</a> appeared at AAAI 2025 and <a href="#pub-tb-dml4hs">TB-DML4HS</a> at KSEM 2025.</p></li>
+          <li><time datetime="2024">2024</time><p><a href="#pub-cas2llm">CAS2LLM</a> was presented at a CVPR 2024 workshop. Ranked 4th on Leaderboard A and 10th on Leaderboard B in the CVPR 2024 Autonomous Grand Challenge (Driving with Language Track).</p></li>
+          <li><time datetime="2022">2022</time><p>First first-author paper published, on FT-NIR spectroscopy for green tea variety identification.</p></li>
+        </ul>
+      </section>
+
+      <!-- 04 Publications（含专利） -->
+      <section class="section" id="publications" aria-labelledby="publications-h">
+        <div class="section__head">
+          <span class="section__num" aria-hidden="true">04</span>
+          <h2 id="publications-h">Publications</h2>
+          <span class="section__note">All first-author</span>
+        </div>
+
+        <ol class="pubs">
+          <li class="pub" id="pub-hybrid-driving">
+            <div class="pub__aside">
+              <span class="pub__num" aria-hidden="true">01</span>
+              <a class="pub-btn" href="https://ojs.aaai.org/index.php/AAAI/article/download/32066/34221" rel="noopener">PDF</a>
+              <a class="pub-btn" href="https://doi.org/10.1609/aaai.v39i1.32066" rel="noopener">DOI</a>
+            </div>
+            <div class="pub__body">
+              <h3 class="pub__title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/32066" rel="noopener">Hybrid-Driving: An Autonomous Driving Decision Framework Integrating Large Language Models, Knowledge Graphs and Driving Rules</a></h3>
+              <p class="pub__authors"><span class="me">Jiabao Wang</span>, Zepeng Wu, Qian Dong, Lingzhong Meng, Yunzhi Xue, Yukuan Yang</p>
+              <p class="pub__venue"><em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, 39(1), 826&ndash;833 &middot; AAAI 2025</p>
+              <details class="pub__details">
+                <summary>Abstract</summary>
+                <p>Recent advancements have underscored the exceptional analytical and situational understanding capabilities of Large Language Models (LLMs) in autonomous driving decisions. However, the inherent hallucination issues of LLMs pose significant safety concerns when utilized as standalone decision-making systems. To address these challenges, we propose the Hybrid-Driving framework, which leverages LLMs&rsquo; situational comprehension and reasoning abilities alongside the specialized driving expertise embedded in knowledge graphs and driving rules, thereby enhancing the safety, robustness, and reliability of autonomous driving decisions. To articulate driving experiences clearly, we introduce the Scenario Evolution Knowledge Graph (SEKG), which integrates scenario prediction and action risk analysis in autonomous driving. By delineating observation areas and defining Time-to-Collision (TTC) levels, we effectively control the number of driving scenario nodes and ensure scenario diversity. Based on the scenario evolution relationships within the SEKG, we predict scenarios and assess associated action risks. Additionally, we implement a rule-filtering mechanism to eliminate unreasonable actions and employ prompt engineering to integrate scenario information, optional actions, and SEKG-based action risk analysis into the LLMs for decision-making. Extensive experiments demonstrate that our approach substantially improves decision success rates compared to using LLMs alone (&ge;37.5%), as well as surpasses the DiLu framework with LLMs and few-shot driving memory (&ge;7.5%), and other reinforcement learning methods (&ge;11%). These results validate the effectiveness of the Hybrid-Driving framework in enhancing LLM reliability for autonomous driving and advocate for its broader application of domain-specific knowledge across other fields.</p>
+              </details>
+            </div>
+          </li>
+
+          <!-- 这篇没查到公开的论文页面（arXiv / OpenAlex / Crossref 均未收录），所以只放了代码仓库；有 arXiv 或录用信息请补链接和会议名。 -->
+          <li class="pub" id="pub-hybrid-driving-mini">
+            <div class="pub__aside">
+              <span class="pub__num" aria-hidden="true">02</span>
+              <a class="pub-btn" href="https://github.com/yabuke/Hybrid-Driving-Mini" rel="noopener">Code</a>
+            </div>
+            <div class="pub__body">
+              <h3 class="pub__title">Hybrid-Driving-Mini: Towards High-performance and Low-latency Autonomous Driving Decisions via One-Token Parallel LLM Reasoning</h3>
+              <p class="pub__authors"><span class="me">Jiabao Wang</span> et al.</p>
+              <p class="pub__note">A lightweight driving VLA built on Qwen2.5-VL-3B: an improved scenario evolution knowledge graph to curb hallucination, &ldquo;pseudo-analysis&rdquo; reasoning, and a one-token decision process with inference acceleration for high-performance, low-latency on-board decisions.</p>
+            </div>
+          </li>
+
+          <!-- CVPR 2024 workshop 论文在 CVF Open Access 里没检索到；知道具体 workshop / PDF 链接的话可以补上。 -->
+          <li class="pub" id="pub-cas2llm">
+            <div class="pub__aside">
+              <span class="pub__num" aria-hidden="true">03</span>
+            </div>
+            <div class="pub__body">
+              <h3 class="pub__title">CAS2LLM: Efficient, Lightweight and Multi-frame Models for QA in Autonomous Driving</h3>
+              <p class="pub__authors"><span class="me">Jiabao Wang</span> et al.</p>
+              <p class="pub__venue">CVPR 2024 Workshop</p>
+              <p class="pub__note">A compact multi-frame model for driving VQA: multi-view image fusion and subgraph segmentation for scene understanding, with MoE-style multi-LoRA hybrid fine-tuning for multimodal inputs.</p>
+            </div>
+          </li>
+
+          <li class="pub" id="pub-tb-dml4hs">
+            <div class="pub__aside">
+              <span class="pub__num" aria-hidden="true">04</span>
+              <a class="pub-btn" href="https://doi.org/10.1007/978-981-95-3061-8_4" rel="noopener">DOI</a>
+            </div>
+            <div class="pub__body">
+              <h3 class="pub__title"><a href="https://link.springer.com/chapter/10.1007/978-981-95-3061-8_4" rel="noopener">TB-DML4HS: A Task-Based Modeling and Causal Effect Estimation Method Using DML for Heterogeneous UAV Swarm</a></h3>
+              <p class="pub__authors"><span class="me">Jiabao Wang</span>, Guang Yang, Lingzhong Meng, Youdi Gong, Yuxi Ma</p>
+              <p class="pub__venue"><em>Lecture Notes in Computer Science</em> (Knowledge Science, Engineering and Management), pp. 25&ndash;35 &middot; KSEM 2025</p>
+              <p class="pub__note">Decomposes swarm missions into events, traces each drone&rsquo;s contribution, and estimates causal effects with double machine learning &mdash; making collaboration mechanisms in heterogeneous UAV swarms transparent.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="subhead" id="earlier-h">Earlier work</h3>
+        <ol class="pubs">
+          <li class="pub" id="pub-ft-nir">
+            <div class="pub__aside">
+              <span class="pub__num" aria-hidden="true">05</span>
+              <a class="pub-btn" href="https://doi.org/10.1590/fst.73022" rel="noopener">DOI</a>
+            </div>
+            <div class="pub__body">
+              <h3 class="pub__title"><a href="https://doi.org/10.1590/fst.73022" rel="noopener">Rapid Identification of Green Tea Varieties Based on FT-NIR Spectroscopy and LDA/QR</a></h3>
+              <p class="pub__authors"><span class="me">Jiabao Wang</span>, Xiaohong Wu, Jun Zheng, Bin Wu</p>
+              <p class="pub__venue"><em>Food Science and Technology</em>, 42 &middot; 2022</p>
+              <p class="pub__note">Undergraduate work: FT-NIR spectra combined with LDA/QR to identify green tea varieties rapidly.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="subhead" id="patents-h">Patents</h3>
+        <ol class="patents" aria-labelledby="patents-h">
+          <li>Method and System for Autonomous Driving Safety Decision-Making Integrating Scenario Evolution Knowledge Graph and Large Language Model<span class="tag">First inventor</span></li>
+          <li>Method for Constructing Autonomous Driving Scenario Evolution Knowledge Graph and Method for Risk Prediction and Assessment<span class="tag">First inventor</span></li>
+          <li>Method and System for Constructing Scenario Nodes in Autonomous Driving Knowledge Graph<span class="tag">Second inventor</span></li>
+          <li>Emergence Evaluation Method for the Motion of Unmanned System Swarms<span class="tag">First inventor</span></li>
+          <li>Method for Task Modeling and Causal Effect Estimation in Large-Scale Heterogeneous UAV Swarms<span class="tag">First inventor</span></li>
+        </ol>
+      </section>
+
+      <!-- 05 Education & Experience -->
+      <section class="section" id="experience" aria-labelledby="experience-h">
+        <div class="section__head">
+          <span class="section__num" aria-hidden="true">05</span>
+          <h2 id="experience-h">Education &amp; Experience</h2>
+        </div>
+        <ol class="timeline">
+          <li class="tl tl--now">
+            <div class="tl__head">
+              <h3>PhD Student</h3>
+              <span class="tl__when">2026 &ndash; Present</span>
+            </div>
+            <p class="tl__org"><a href="https://www.hku.hk/" rel="noopener">The University of Hong Kong</a> <span>&middot; Department of Electrical and Computer Engineering</span></p>
+            <p class="tl__desc">Advised by <a href="https://hongyangdu.github.io/" rel="noopener">Prof.&nbsp;Hongyang Du</a> at the <a href="https://hongyangdu.github.io/nice/" rel="noopener">Network Intelligence and Computing Ecosystem (NICE) Lab</a>. Brain-inspired robotics and autonomous driving.</p>
+          </li>
+          <li class="tl">
+            <div class="tl__head">
+              <h3>Master&rsquo;s in Software Engineering</h3>
+              <span class="tl__when">Sep 2023 &ndash; Jun 2026</span>
+            </div>
+            <p class="tl__org"><a href="https://english.ucas.ac.cn/" rel="noopener">University of Chinese Academy of Sciences</a> <span>&middot; Institute of Software, CAS</span></p>
+            <p class="tl__desc">GPA 3.75/4.0. Advised by Yunzhi Xue and Yukuan Yang. Research on (M)LLMs for autonomous driving and the evaluation of intelligent unmanned systems.</p>
+          </li>
+          <li class="tl">
+            <div class="tl__head">
+              <h3>VLA Development Intern</h3>
+              <span class="tl__when">Jun 2025 &ndash; Aug 2025</span>
+            </div>
+            <p class="tl__org"><a href="https://www.qcraft.ai/" rel="noopener">QCraft</a></p>
+            <p class="tl__desc">Large-scale pretraining (120 GPUs) for unsupervised video representation learning, and fine-tuning of Emu3 (3,264 GPUs) by rebuilding causal attention masks across image tokens for efficient next-token prediction.</p>
+          </li>
+          <li class="tl">
+            <div class="tl__head">
+              <h3>B.Eng. in Computer Science and Technology</h3>
+              <span class="tl__when">Sep 2019 &ndash; Jun 2023</span>
+            </div>
+            <p class="tl__org"><a href="https://www.ujs.edu.cn/" rel="noopener">Jiangsu University</a></p>
+            <p class="tl__desc">GPA 4.14/5.0 &middot; Ranked 1st of 179.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 06 Projects -->
+      <section class="section" id="projects" aria-labelledby="projects-h">
+        <div class="section__head">
+          <span class="section__num" aria-hidden="true">06</span>
+          <h2 id="projects-h">Projects</h2>
+        </div>
+        <div class="projects">
+          <article class="proj">
+            <time>Mar 2024 &ndash; Present</time>
+            <h3>On-Device Autonomous Driving Decision Framework Integrating Knowledge Graphs and Lightweight Large Models</h3>
+            <p>Designed the Scenario Evolution Knowledge Graph (SEKG) and fine-tuned models with LoRA, P-Tuning, Adapter-Tuning and a custom method with reinforcement-learning feedback. Also authored the project&rsquo;s reports, papers and patents.</p>
+          </article>
+          <article class="proj">
+            <time>Dec 2024 &ndash; Jun 2025</time>
+            <h3>Embedded Code Generation Based on LLMs</h3>
+            <p>Built web crawlers to collect and clean embedded-system project code for LLM training datasets.</p>
+          </article>
+          <article class="proj">
+            <time>Dec 2022 &ndash; May 2025</time>
+            <h3>Phase I &amp; II of the XX Project</h3>
+            <p>Designed evaluation metrics and a GNN-based assessment framework, plus a causal-effect-based contribution rating scheme. Contributed to the project&rsquo;s code, reports, papers, presentations and patents.</p>
+          </article>
+          <article class="proj">
+            <time>Dec 2023 &ndash; Feb 2024</time>
+            <h3>Autonomous Capability Evaluation Project for Unmanned Vehicles</h3>
+            <p>Designed dataset annotation strategies and improved the evaluation model through iterative refinement.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 07 Awards -->
+      <section class="section" id="awards" aria-labelledby="awards-h">
+        <div class="section__head">
+          <span class="section__num" aria-hidden="true">07</span>
+          <h2 id="awards-h">Awards</h2>
+        </div>
+        <ul class="awards">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>
+            <p><strong>CVPR 2024 Autonomous Grand Challenge</strong>, Driving with Language Track &mdash; 4th on Leaderboard A, 10th on Leaderboard B</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+            <p>National Scholarship</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+            <p>First-Class Scholarship for Master&rsquo;s Students, UCAS</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+            <p>First-Class Academic Scholarship</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+            <p>Boxue Presidential Medal (top GPA + National Scholarship)</p>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+            <p>Three-time First Prize, National Undergraduate Mathematics Competition</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 08 Misc -->
+      <section class="section" id="misc" aria-labelledby="misc-h">
+        <div class="section__head">
+          <span class="section__num" aria-hidden="true">08</span>
+          <h2 id="misc-h">Miscellaneous</h2>
+        </div>
+        <div class="skills">
+          <div class="skill-row">
+            <h3>Frameworks</h3>
+            <ul class="chips">
+              <li>PyTorch</li>
+              <li>Transformers</li>
+              <li>MMCV</li>
+              <li>vLLM</li>
+              <li>PEFT</li>
+              <li>OpenRLHF</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3>LLM techniques</h3>
+            <ul class="chips">
+              <li>LoRA / multi-LoRA</li>
+              <li>P-Tuning</li>
+              <li>RAG</li>
+              <li>Chain-of-thought</li>
+              <li>RL fine-tuning</li>
+              <li>Architecture modification</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3>Model families</h3>
+            <ul class="chips">
+              <li>Qwen</li>
+              <li>DeepSeek</li>
+              <li>LLaMA</li>
+              <li>ChatGPT</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3>Beyond research</h3>
+            <ul class="chips">
+              <li>Running</li>
+              <li>Anime</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>&copy; 2026 Jiabao Wang</p>
+        <p>Last updated December 2026</p>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
