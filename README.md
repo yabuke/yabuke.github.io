@@ -11,7 +11,8 @@
 ├── favicon.svg
 ├── .nojekyll           # 让 GitHub Pages 按原样发布文件
 └── assets/
-    ├── css/style.css   # 颜色、字体等在文件顶部的 :root 里
+    ├── css/style.css   # 屏幕显示：颜色、字体等在文件顶部的 :root 里
+    ├── css/print.css   # 打印 / 导出 PDF 时的版式（A4，共 3 页）
     ├── js/main.js      # 深色模式、目录高亮、背景动画
     └── img/avatar.jpg  # 头像
 ```
@@ -41,6 +42,21 @@
 ## 本地预览
 
 直接双击 `index.html` 即可。
+
+## 导出 PDF
+
+页面自带打印样式（`assets/css/print.css`）：固定 A4 和浅色主题，去掉按钮、背景动画等只对屏幕有意义的元素，
+并把论文 DOI 以纯文本印出来。当前内容正好排成 3 页。
+
+- **手动**：用 Chrome 打开 `index.html`，按 `Ctrl+P`，目标选“另存为 PDF”，纸张 A4、边距“默认”。
+- **命令行**（把路径换成你的 Chrome 和本仓库的位置）：
+
+  ```powershell
+  & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --no-pdf-header-footer `
+    "--print-to-pdf=Jiabao-Wang.pdf" "file:///C:/path/to/index.html"
+  ```
+
+改了内容或样式之后重新导出一次即可；`Jiabao-Wang.pdf` 只是某一时点的快照，不会自动更新。
 
 ## 日常修改
 

@@ -645,6 +645,11 @@ a:hover {
   color: var(--fg);
 }
 
+/* DOI in plain text: only needed on paper, see print.css. */
+.pub__doi {
+  display: none;
+}
+
 .pub__note {
   max-width: 66ch;
   margin-top: 9px;
@@ -1014,14 +1019,14 @@ a:hover {
   transform: rotate(60deg) scale(0.5);
 }
 
-/* ---------- 8. Responsive ---------- */
-@media (max-height: 760px) and (min-width: 960px) {
+/* ---------- 8. Responsive (screen only: print.css owns the page layout) ---------- */
+@media screen and (max-height: 760px) and (min-width: 960px) {
   .portrait {
     width: min(calc(100% - 14px), 208px);
   }
 }
 
-@media (max-width: 959px) {
+@media screen and (max-width: 959px) {
   body {
     font-size: 1rem;
   }
@@ -1106,7 +1111,7 @@ a:hover {
   }
 }
 
-@media (max-width: 520px) {
+@media screen and (max-width: 520px) {
   .hero__name {
     font-size: 2.4rem;
   }
@@ -1143,7 +1148,7 @@ a:hover {
   }
 }
 
-/* ---------- 9. Motion and print ---------- */
+/* ---------- 9. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1158,38 +1163,4 @@ a:hover {
   }
 }
 
-@media print {
-  .bg,
-  .topbar,
-  .theme-toggle,
-  .toc {
-    display: none !important;
-  }
-
-  body {
-    background: #fff;
-    color: #000;
-    font-size: 11pt;
-  }
-
-  .layout {
-    display: block;
-    max-width: none;
-    padding: 0;
-  }
-
-  .sidebar {
-    position: static;
-    float: right;
-    width: 160px;
-    margin: 0 0 12pt 12pt;
-  }
-
-  .portrait {
-    width: 100%;
-  }
-
-  a {
-    color: inherit;
-  }
-}
+/* Print / PDF export: see assets/css/print.css. */

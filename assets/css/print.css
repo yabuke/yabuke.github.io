@@ -1,0 +1,427 @@
+/* ==========================================================================
+   Print / PDF export
+   Applies to Ctrl+P and to headless Chrome --print-to-pdf. Loaded with
+   media="print", so it never affects the screen.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 10mm 12mm 11mm;
+}
+
+/* ---------- 1. Always print the light theme ---------- */
+html,
+html[data-theme] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-soft: #f4efe3;
+  --surface: #ffffff;
+
+  --fg: #1b2a32;
+  --fg-muted: #4d5e67;
+  --fg-faint: #5f7078;
+
+  --accent: #17698a;
+  --accent-strong: #0f5673;
+  --accent-soft: rgba(23, 105, 138, 0.09);
+  --accent-softer: rgba(23, 105, 138, 0.05);
+  --accent-ring: rgba(23, 105, 138, 0.3);
+  --on-accent: #ffffff;
+
+  --gold: #8a4910;
+
+  --border: #d8d1c1;
+  --border-strong: #bfb59c;
+
+  --shadow: none;
+}
+
+/* ---------- 2. Base ---------- */
+html {
+  font-size: 9.1pt;
+  scroll-behavior: auto;
+  scroll-padding-top: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.bg,
+.topbar,
+.theme-toggle,
+.toc,
+.skip-link,
+.portrait::after,
+.pub__details,
+.contact .icon {
+  display: none !important;
+}
+
+p,
+li {
+  orphans: 3;
+  widows: 3;
+}
+
+h1,
+h2,
+h3,
+.section__head,
+.subhead,
+.tl__head,
+.tl__org {
+  break-after: avoid;
+}
+
+/* ---------- 3. Layout: portrait as a letterhead, content flows beside it ---------- */
+.layout {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar {
+  position: static;
+  float: right;
+  width: 42mm;
+  max-height: none;
+  margin: 0 0 4.5mm 7mm;
+  padding: 0;
+  overflow: visible;
+}
+
+.portrait {
+  width: 100%;
+  margin: 0 0 3mm;
+}
+
+.portrait img {
+  border-radius: 3mm;
+  box-shadow: none;
+}
+
+.contact ul {
+  gap: 1mm;
+}
+
+.contact li {
+  font-size: 7.8pt;
+  line-height: 1.4;
+}
+
+/* Never break an address in two. */
+.contact a {
+  white-space: nowrap;
+}
+
+/* ---------- 4. Hero ---------- */
+.hero {
+  padding: 0;
+}
+
+.hero__name {
+  font-size: 25pt;
+  line-height: 1.05;
+}
+
+.hero__role {
+  margin-top: 2.6mm;
+  font-size: 11pt;
+}
+
+.hero__role a {
+  border-bottom: 0;
+}
+
+.hero__topics {
+  margin-top: 0.4mm;
+  font-size: 9.6pt;
+}
+
+.hero__links {
+  gap: 2mm;
+  margin-top: 3.4mm;
+}
+
+/* On paper a link label alone is useless, so show the address too. */
+.pill[href^="http"]::after {
+  content: attr(href);
+  margin-left: 1.2mm;
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  font-weight: 400;
+}
+
+/* ---------- 5. Sections ---------- */
+.section {
+  margin-top: 4.2mm;
+}
+
+#research {
+  clear: right;
+}
+
+.section__head {
+  gap: 3mm;
+  margin-bottom: 3mm;
+  padding-bottom: 1.6mm;
+}
+
+.section__num {
+  font-size: 7.8pt;
+}
+
+.section__head h2 {
+  font-size: 13.8pt;
+}
+
+.section__note {
+  font-size: 7.4pt;
+}
+
+.subhead {
+  margin: 4.5mm 0 2.6mm;
+  font-size: 7.2pt;
+}
+
+.tag {
+  padding: 0.7mm 1.5mm;
+  font-size: 6.2pt;
+}
+
+/* Research interests */
+.grid-cards {
+  gap: 2.8mm;
+}
+
+.card {
+  padding: 3.2mm 3.4mm 3mm;
+  break-inside: avoid;
+}
+
+.card__icon {
+  width: 8mm;
+  height: 8mm;
+  margin-bottom: 2.2mm;
+  border-radius: 2.2mm;
+}
+
+.card__icon .icon {
+  width: 4.4mm;
+  height: 4.4mm;
+}
+
+.card h3 {
+  font-size: 10pt;
+}
+
+.card p {
+  margin-top: 1mm;
+  font-size: 8.4pt;
+  line-height: 1.42;
+}
+
+.card__related {
+  margin-top: 1.6mm;
+  font-size: 7.8pt;
+}
+
+/* News */
+.news li {
+  grid-template-columns: 10.5mm minmax(0, 1fr);
+  gap: 3mm;
+  padding: 1.3mm 0;
+  break-inside: avoid;
+}
+
+.news time {
+  padding-top: 0.3mm;
+  font-size: 7.6pt;
+}
+
+.news p {
+  font-size: 8.9pt;
+}
+
+/* Publications */
+.pub {
+  grid-template-columns: 22mm minmax(0, 1fr);
+  gap: 3.6mm;
+  padding: 2.6mm 0;
+  break-inside: avoid;
+}
+
+.pub__aside {
+  gap: 1mm;
+  padding-top: 0.5mm;
+}
+
+.pub__num {
+  margin-bottom: 0.3mm;
+  font-size: 7.2pt;
+}
+
+.pub-btn {
+  padding: 1mm 1.8mm;
+  background: #fff;
+  box-shadow: none;
+  font-size: 6.8pt;
+}
+
+.pub__title {
+  font-size: 10pt;
+  line-height: 1.34;
+}
+
+.pub__title a {
+  text-decoration: none;
+}
+
+.pub__authors {
+  margin-top: 0.8mm;
+  font-size: 8.5pt;
+}
+
+.pub__venue {
+  margin-top: 0.3mm;
+  font-size: 8.3pt;
+}
+
+/* Hidden on screen (the DOI button is enough there), shown here for paper readers. */
+.pub__doi {
+  display: inline;
+  margin-left: 1.2mm;
+  font: 400 7.3pt/1.5 var(--font-mono);
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+.pub__doi::before {
+  content: "\00b7\2009"; /* middle dot + thin space */
+}
+
+.pub__note {
+  margin-top: 1.3mm;
+  font-size: 8.4pt;
+  line-height: 1.42;
+}
+
+/* Patents */
+.patents {
+  gap: 1.1mm;
+}
+
+.patents li {
+  padding-left: 7mm;
+  font-size: 8.9pt;
+  line-height: 1.42;
+  break-inside: avoid;
+}
+
+.patents li::before {
+  font-size: 7.2pt;
+}
+
+/* Education and experience */
+.tl {
+  padding-bottom: 2.4mm;
+  break-inside: avoid;
+}
+
+.tl--now::after {
+  box-shadow: none;
+}
+
+.tl h3 {
+  font-size: 10pt;
+}
+
+.tl__when {
+  font-size: 7.6pt;
+}
+
+.tl__desc {
+  font-size: 8.4pt;
+  line-height: 1.42;
+}
+
+/* Projects */
+.projects {
+  gap: 3.2mm 6mm;
+}
+
+.proj {
+  padding-top: 2.6mm;
+  break-inside: avoid;
+}
+
+.proj time {
+  font-size: 7.4pt;
+}
+
+.proj h3 {
+  margin-top: 0.6mm;
+  font-size: 9.6pt;
+  line-height: 1.34;
+}
+
+.proj p {
+  margin-top: 1mm;
+  font-size: 8.4pt;
+  line-height: 1.42;
+}
+
+/* Awards */
+.awards {
+  gap: 1.1mm;
+}
+
+.awards li {
+  grid-template-columns: 5mm minmax(0, 1fr);
+  gap: 2mm;
+  font-size: 8.9pt;
+  line-height: 1.42;
+  break-inside: avoid;
+}
+
+.awards .icon {
+  margin-top: 0.5mm;
+}
+
+/* Skills */
+.skills {
+  gap: 1.4mm;
+}
+
+.skill-row {
+  grid-template-columns: 34mm minmax(0, 1fr);
+  gap: 2.5mm;
+}
+
+.skill-row h3 {
+  font-size: 7.2pt;
+}
+
+.chips {
+  gap: 1.3mm;
+}
+
+.chips li {
+  padding: 0.5mm 2mm;
+  font-size: 7.8pt;
+}
+
+/* Footer */
+.footer {
+  margin-top: 4mm;
+  padding: 2mm 0 0;
+  font-size: 7.6pt;
+  break-inside: avoid;
+}

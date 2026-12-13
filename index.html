@@ -20,6 +20,8 @@
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
+  <!-- 打印 / 导出 PDF 时才生效，见该文件内的说明。 -->
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
 
   <!-- 在渲染前确定主题，避免深色模式下闪白。 -->
   <script>
@@ -329,7 +331,7 @@
             <div class="pub__body">
               <h3 class="pub__title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/32066" rel="noopener">Hybrid-Driving: An Autonomous Driving Decision Framework Integrating Large Language Models, Knowledge Graphs and Driving Rules</a></h3>
               <p class="pub__authors"><span class="me">Jiabao Wang</span>, Zepeng Wu, Qian Dong, Lingzhong Meng, Yunzhi Xue, Yukuan Yang</p>
-              <p class="pub__venue"><em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, 39(1), 826&ndash;833 &middot; AAAI 2025</p>
+              <p class="pub__venue"><em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, 39(1), 826&ndash;833 &middot; AAAI 2025<span class="pub__doi">doi:10.1609/aaai.v39i1.32066</span></p>
               <details class="pub__details">
                 <summary>Abstract</summary>
                 <p>Recent advancements have underscored the exceptional analytical and situational understanding capabilities of Large Language Models (LLMs) in autonomous driving decisions. However, the inherent hallucination issues of LLMs pose significant safety concerns when utilized as standalone decision-making systems. To address these challenges, we propose the Hybrid-Driving framework, which leverages LLMs&rsquo; situational comprehension and reasoning abilities alongside the specialized driving expertise embedded in knowledge graphs and driving rules, thereby enhancing the safety, robustness, and reliability of autonomous driving decisions. To articulate driving experiences clearly, we introduce the Scenario Evolution Knowledge Graph (SEKG), which integrates scenario prediction and action risk analysis in autonomous driving. By delineating observation areas and defining Time-to-Collision (TTC) levels, we effectively control the number of driving scenario nodes and ensure scenario diversity. Based on the scenario evolution relationships within the SEKG, we predict scenarios and assess associated action risks. Additionally, we implement a rule-filtering mechanism to eliminate unreasonable actions and employ prompt engineering to integrate scenario information, optional actions, and SEKG-based action risk analysis into the LLMs for decision-making. Extensive experiments demonstrate that our approach substantially improves decision success rates compared to using LLMs alone (&ge;37.5%), as well as surpasses the DiLu framework with LLMs and few-shot driving memory (&ge;7.5%), and other reinforcement learning methods (&ge;11%). These results validate the effectiveness of the Hybrid-Driving framework in enhancing LLM reliability for autonomous driving and advocate for its broader application of domain-specific knowledge across other fields.</p>
@@ -337,11 +339,10 @@
             </div>
           </li>
 
-          <!-- 这篇没查到公开的论文页面（arXiv / OpenAlex / Crossref 均未收录），所以只放了代码仓库；有 arXiv 或录用信息请补链接和会议名。 -->
+          <!-- 这篇没查到公开的论文页面（arXiv / OpenAlex / Crossref 均未收录），所以暂时没有放任何链接；有 arXiv、代码或录用信息时，仿照上一篇在 pub__aside 里加一个 pub-btn 即可。 -->
           <li class="pub" id="pub-hybrid-driving-mini">
             <div class="pub__aside">
               <span class="pub__num" aria-hidden="true">02</span>
-              <a class="pub-btn" href="https://github.com/yabuke/Hybrid-Driving-Mini" rel="noopener">Code</a>
             </div>
             <div class="pub__body">
               <h3 class="pub__title">Hybrid-Driving-Mini: Towards High-performance and Low-latency Autonomous Driving Decisions via One-Token Parallel LLM Reasoning</h3>
@@ -371,7 +372,7 @@
             <div class="pub__body">
               <h3 class="pub__title"><a href="https://link.springer.com/chapter/10.1007/978-981-95-3061-8_4" rel="noopener">TB-DML4HS: A Task-Based Modeling and Causal Effect Estimation Method Using DML for Heterogeneous UAV Swarm</a></h3>
               <p class="pub__authors"><span class="me">Jiabao Wang</span>, Guang Yang, Lingzhong Meng, Youdi Gong, Yuxi Ma</p>
-              <p class="pub__venue"><em>Lecture Notes in Computer Science</em> (Knowledge Science, Engineering and Management), pp. 25&ndash;35 &middot; KSEM 2025</p>
+              <p class="pub__venue"><em>Lecture Notes in Computer Science</em> (Knowledge Science, Engineering and Management), pp. 25&ndash;35 &middot; KSEM 2025<span class="pub__doi">doi:10.1007/978-981-95-3061-8_4</span></p>
               <p class="pub__note">Decomposes swarm missions into events, traces each drone&rsquo;s contribution, and estimates causal effects with double machine learning &mdash; making collaboration mechanisms in heterogeneous UAV swarms transparent.</p>
             </div>
           </li>
@@ -387,7 +388,7 @@
             <div class="pub__body">
               <h3 class="pub__title"><a href="https://doi.org/10.1590/fst.73022" rel="noopener">Rapid Identification of Green Tea Varieties Based on FT-NIR Spectroscopy and LDA/QR</a></h3>
               <p class="pub__authors"><span class="me">Jiabao Wang</span>, Xiaohong Wu, Jun Zheng, Bin Wu</p>
-              <p class="pub__venue"><em>Food Science and Technology</em>, 42 &middot; 2022</p>
+              <p class="pub__venue"><em>Food Science and Technology</em>, 42 &middot; 2022<span class="pub__doi">doi:10.1590/fst.73022</span></p>
               <p class="pub__note">Undergraduate work: FT-NIR spectra combined with LDA/QR to identify green tea varieties rapidly.</p>
             </div>
           </li>
@@ -545,6 +546,12 @@
               <li>DeepSeek</li>
               <li>LLaMA</li>
               <li>ChatGPT</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3>Languages</h3>
+            <ul class="chips">
+              <li>English (IELTS 6.5)</li>
             </ul>
           </div>
           <div class="skill-row">
